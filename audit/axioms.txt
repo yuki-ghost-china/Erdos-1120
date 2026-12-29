@@ -1,0 +1,48 @@
+Escape.Detour.erdos1120_detour (n : ℕ) (hn : 6 ≤ n) : ENNReal.ofReal (1 + 9 / 1280000) ≤ W n
+Escape.Detour.erdos1120_strong (n : ℕ) (hn : n = 7 ∨ 9 ≤ n) : ENNReal.ofReal (1 + 81 / 4000000) ≤ W n
+Escape.Detour.explicit_witness (n : ℕ) (h : 6 ≤ n) :
+  ∃ f,
+    f.Monic ∧
+      f.natDegree = n ∧
+        f.rootSet ℂ ⊆ Metric.sphere 0 1 ∧
+          ‖Detour.outlet‖ = 1 ∧
+            Set.range ⇑Detour.route ⊆ {z | ‖Polynomial.eval z f‖ ≤ 1} ∧
+              ENNReal.ofReal (1 + Detour.excess n) ≤ L f ∧ L f ≤ ENNReal.ofReal (1001 / 1000)
+'Escape.Detour.length_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.short_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.strong_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.erdos1120_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.erdos1120_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Detour.explicit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Escape.RateClaim : Prop :=
+∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, ENNReal.ofReal (c * rate n) ≤ Wcircle n ∧ Wcircle n ≤ W n
+Escape.from_integrals.{u_1, u_2, u_3} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {Y : Type u_2} {Z : Type u_3} [MeasurableSpace Y] [MeasurableSpace Z]
+  {ρ : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ρ] {v : Y → ℝ}
+  (hv : ∀ᵐ (z : Y) ∂ρ, 4 ≤ v z ∧ v z ≤ 8) (hl : MeasureTheory.Integrable (fun z => Real.log (v z) / 2) ρ)
+  (hp : MeasureTheory.Integrable (fun z => logPoly (v z)) ρ) (hfinite : 94063009 / 10 ^ 8 ≤ ∫ (z : Y), logPoly (v z) ∂ρ)
+  {σ ν τ : MeasureTheory.Measure Z} {p a b : Z → ℝ} (angleRule : ExactRule σ ν p a 145 angular)
+  (radialRule : ExactRule ν τ p b 22 transverse) {lo neg zero one two three : ℝ}
+  (h : BandCaps lo neg zero one two three) (split : ∫ (z : Z), p z ∂τ = lo + neg + zero + one + two + three)
+  (T : Tower μ (∫ (z : Y), Real.log (v z) / 2 ∂ρ) (∫ (z : Z), p z ∂σ)) : RateClaim
+'Escape.one_le_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.one_le_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.energy_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.gain_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Row.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.select_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Shape.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.complete_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Gate.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.barrier_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Frame.at_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Tower.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.from_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.RateClaim.liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.RateClaim.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.RateClaim.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+replaying Escape with --fresh
+leanchecker --fresh -v Escape    exit 0
